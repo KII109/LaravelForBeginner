@@ -1,17 +1,5 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Monkey | Home</title>
-</head>
-<body>
+<x-layout>
     <h2>Currently Availabel Monkeys</h2>
-    <p>{{ $greeting }}</p>
-
-    @if($greeting == "Hello")
-        <p>Hi from inside the if statement</p>
-    @endif
 
     <ul>
         @foreach($monkeys as $monkey)
@@ -21,5 +9,4 @@
             </li>
         @endforeach
     </ul>
-</body>
-</html>
+</x-layout>
