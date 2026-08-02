@@ -8,8 +8,8 @@ Route::get('/', function () {
 
 Route::get('/monkeys', function () {
     $monkeys = [
-        ["name" => 'Linh Minh Thạch Hầu', "skill" => "Phân thân", "id" => 1],
-        ["name" => 'Lục Nhĩ Mỹ Hầu', "skill" => "Tiên đoán", "id" => 2],
+        ["name" => 'Linh Minh Thạch Hầu', "skill" => "75", "id" => 1],
+        ["name" => 'Lục Nhĩ Mỹ Hầu', "skill" => "45", "id" => 2],
     ];
 
     return view('monkeys.index', ['greeting'=>'Hello', "monkeys" => $monkeys]);

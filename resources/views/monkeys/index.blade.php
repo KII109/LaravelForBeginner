@@ -4,8 +4,9 @@
     <ul>
         @foreach($monkeys as $monkey)
             <li>
-                <p>{{ $monkey['name'] }}</p>
-                <a href="/monkeys/{{ $monkey['id'] }}">View Details</a>
+                <x-card href="/monkeys/{{ $monkey['id'] }}" :highlight="$monkey['skill'] > 70">
+                    <h3>{{ $monkey['name'] }}</h3>
+                </x-card>
             </li>
         @endforeach
     </ul>
