@@ -9,17 +9,17 @@
     <h2>Currently Availabel Monkeys</h2>
     <p>{{ $greeting }}</p>
 
+    @if($greeting == "Hello")
+        <p>Hi from inside the if statement</p>
+    @endif
+
     <ul>
-        <li>
-            <a href="/monkeys/{{$monkeys[0]["id"]}}">
-                {{$monkeys[0]["name"]}}
-            </a>
-        </li>
-        <li>
-            <a href="/monkeys/{{$monkeys[1]["id"]}}">
-                {{$monkeys[1]["name"]}}
-            </a>
-        </li>
+        @foreach($monkeys as $monkey)
+            <li>
+                <p>{{ $monkey['name'] }}</p>
+                <a href="/monkeys/{{ $monkey['id'] }}">View Details</a>
+            </li>
+        @endforeach
     </ul>
 </body>
 </html>
