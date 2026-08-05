@@ -17,12 +17,14 @@ class MonkeyController extends Controller
 
     public function show($id) {
         // route --> /ninjas/{id}
-        // fetch a single record & pass into show view
+        $monkey = Monkey::findOrFail($id);
+
+        return view('monkeys.show', ["monkey" => $monkey]);
     }
 
     public function create() {
         // route --> /ninjas/create
-        // render a create view (with web form) to users
+        return view('monkeys.create');
     }
 
     public function store() {

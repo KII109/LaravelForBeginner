@@ -9,12 +9,6 @@ Route::get('/', function () {
 
 Route::get('/monkeys', [MonkeyController::class, 'index']);
 
+Route::get('/monkeys/create', [MonkeyController::class, 'create']);
 
-Route::get('/monkeys/create', function () {
-    return view('monkeys.create');
-});
-
-Route::get('/monkeys/{id}', function ($id) {
-    //fetch record with id
-    return view('monkeys.show', ["id" => $id]);
-});
+Route::get('/monkeys/{id}', [MonkeyController::class, 'show']);
