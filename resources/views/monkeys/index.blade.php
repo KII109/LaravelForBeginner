@@ -7,7 +7,7 @@
 </head>
 <body>
     <h2>Currently Availabel Monkeys</h2>
-    <p>{{ $greeting }}</p>
+    {{-- <p>{{ $greeting }}</p> --}}
 
     <ul>
         <li>

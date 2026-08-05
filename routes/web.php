@@ -12,10 +12,10 @@ Route::get('/monkeys', function () {
         ["name" => 'Lục Nhĩ Mỹ Hầu', "skill" => "Tiên đoán", "id" => 2],
     ];
 
-    return view('monkeys.index', ['greeting'=>'Hello', "monkeys" => $monkeys]);
+    return view('monkeys.index', compact('monkeys'));
 });
 
-Route::get('/monkeys/{id}', function ($id) {
+Route::get('/monkeys/{slug}', function (string $slug) {
     //fetch record with id
-    return view('monkeys.show', ["id" => $id]);
+    return view('monkeys.show', ["id" => $slug]);
 });
