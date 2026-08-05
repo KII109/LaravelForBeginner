@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Monkey;
+use App\Models\Dojo;
 use Illuminate\Http\Request;
 
 
@@ -24,7 +25,9 @@ class MonkeyController extends Controller
 
     public function create() {
         // route --> /ninjas/create
-        return view('monkeys.create');
+        $dojos = Dojo::all();
+
+        return view('monkeys.create', ["dojos" => $dojos]);
     }
 
     public function store() {
