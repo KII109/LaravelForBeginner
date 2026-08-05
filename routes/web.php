@@ -7,8 +7,8 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/monkeys', [MonkeyController::class, 'index']);
+Route::get('/monkeys', [MonkeyController::class, 'index'])->name('monkeys.index');
 
-Route::get('/monkeys/create', [MonkeyController::class, 'create']);
+Route::get('/monkeys/create', [MonkeyController::class, 'create'])->name('monkeys.create');
 
-Route::get('/monkeys/{id}', [MonkeyController::class, 'show']);
+Route::get('/monkeys/{id}', [MonkeyController::class, 'show'])->name('monkeys.show');

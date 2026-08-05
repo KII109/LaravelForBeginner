@@ -13,8 +13,8 @@
     <header>
         <nav>
             <h2>Monkey</h2>
-            <a href="/monkeys">All Monkeys</a>
-            <a href="/monkeys/create">Create New Monkeys</a>
+            <a href="{{ route('monkeys.index') }}">All Monkeys</a>
+            <a href="{{ route('monkeys.create') }}">Create New Monkeys</a>
         </nav>
     </header>
 
