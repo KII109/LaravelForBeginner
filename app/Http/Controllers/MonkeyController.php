@@ -10,7 +10,7 @@ class MonkeyController extends Controller
 {
     public function index() {
         // route --> /ninjas/
-        $monkeys =  Monkey::orderBy('created_at', 'desc')->get();
+        $monkeys =  Monkey::orderBy('created_at', 'desc')->paginate(10);
 
         return view('monkeys.index', ["monkeys" => $monkeys]);
     }

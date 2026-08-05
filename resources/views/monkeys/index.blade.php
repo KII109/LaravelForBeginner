@@ -10,4 +10,6 @@
             </li>
         @endforeach
     </ul>
+
+    {{ $monkeys->links() }}
 </x-layout>
