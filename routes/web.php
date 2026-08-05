@@ -8,7 +8,7 @@ Route::get('/', function () {
 
 Route::get('/monkeys', function () {
     $monkeys = [
-        ["name" => 'Linh Minh Thạch Hầu', "skill" => "75", "id" => 1],
+        ["name" => 'Linh Minh Thạch Hầu', "skill" => "72", "id" => 1],
         ["name" => 'Lục Nhĩ Mỹ Hầu', "skill" => "45", "id" => 2],
     ];
 
