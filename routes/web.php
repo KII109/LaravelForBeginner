@@ -1,19 +1,13 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\MonkeyController;
 
 Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/monkeys', function () {
-    $monkeys = [
-        ["name" => 'Linh Minh Thạch Hầu', "skill" => "72", "id" => 1],
-        ["name" => 'Lục Nhĩ Mỹ Hầu', "skill" => "45", "id" => 2],
-    ];
-
-    return view('monkeys.index', ['greeting'=>'Hello', "monkeys" => $monkeys]);
-});
+Route::get('/monkeys', [MonkeyController::class, 'index']);
 
 
 Route::get('/monkeys/create', function () {
