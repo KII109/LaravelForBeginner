@@ -10,14 +10,14 @@ class MonkeyController extends Controller
 {
     public function index() {
         // route --> /ninjas/
-        $monkeys =  Monkey::orderBy('created_at', 'desc')->paginate(10);
+        $monkeys =  Monkey::with('dojo')->orderBy('created_at', 'desc')->paginate(10);
 
         return view('monkeys.index', ["monkeys" => $monkeys]);
     }
 
     public function show($id) {
         // route --> /ninjas/{id}
-        $monkey = Monkey::findOrFail($id);
+        $monkey = Monkey::with('dojo')->findOrFail($id);
 
         return view('monkeys.show', ["monkey" => $monkey]);
     }

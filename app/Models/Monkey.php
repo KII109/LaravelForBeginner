@@ -10,4 +10,8 @@ class Monkey extends Model
     protected $fillable = ['name', 'skill', 'bio'];
     /** @use HasFactory<\Database\Factories\MonkeyFactory> */
     use HasFactory;
+
+    public function dojo(){
+        return $this->belongsTo(Dojo::class);
+    }
 }

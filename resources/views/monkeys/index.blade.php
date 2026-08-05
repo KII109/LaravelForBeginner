@@ -5,7 +5,10 @@
         @foreach($monkeys as $monkey)
             <li>
                 <x-card href="{{ route('monkeys.show',  $monkey->id) }}" :highlight="$monkey['skill'] > 70">
-                    <h3>{{ $monkey->name }}</h3>
+                    <div>
+                        <h3>{{ $monkey->name }}</h3>
+                        <p>{{ $monkey->dojo->name }}</p>
+                    </div>
                 </x-card>
             </li>
         @endforeach
