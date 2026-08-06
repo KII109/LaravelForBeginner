@@ -1,0 +1,29 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\Category;
+use App\Models\Product;
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Illuminate\Database\Seeder;
+
+class ProductSeeder extends Seeder
+{
+    /**
+     * Run the database seeds.
+     */
+    public function run(): void
+    {
+        $categories = Category::all();
+
+        //Mỗi catagories có ít nhất 5 sản phẩm
+        foreach ($categories as $category) {
+            Product::factory()
+                ->count(5)
+                ->create([
+                    'category_id' => $category->id,
+                ]);
+        }
+        Product::factory()->count(25)->create();
+    }
+}
