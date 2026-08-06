@@ -16,9 +16,9 @@ class MonkeyController extends Controller
         return view('monkeys.index', ["monkeys" => $monkeys]);
     }
 
-    public function show($id) {
+    public function show(Monkey $monkey) {
         // route --> /ninjas/{id}
-        $monkey = Monkey::with('dojo')->findOrFail($id);
+        $monkey->load('dojo');
 
         return view('monkeys.show', ["monkey" => $monkey]);
     }
@@ -44,10 +44,9 @@ class MonkeyController extends Controller
         return redirect()->route('monkeys.index')->with('success', 'Monkey Created');
     }
 
-    public function destroy($id) {
+    public function destroy(Monkey $monkey) {
         // --> /ninjas/{id} (DELETE)
 
-        $monkey = Monkey::findOrFail($id);
         $monkey->delete();
         return redirect()->route('monkeys.index')->with('success', 'Monkey Deleted');
     }
