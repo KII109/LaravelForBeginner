@@ -41,7 +41,7 @@ class MonkeyController extends Controller
 
         Monkey::create($validated);
 
-        return redirect()->route('monkeys.index');
+        return redirect()->route('monkeys.index')->with('success', 'Monkey Created');
     }
 
     public function destroy($id) {
@@ -49,7 +49,7 @@ class MonkeyController extends Controller
 
         $monkey = Monkey::findOrFail($id);
         $monkey->delete();
-        return redirect()->route('monkeys.index');
+        return redirect()->route('monkeys.index')->with('success', 'Monkey Deleted');
     }
 
     // edit() and update() for edit view and update requests
