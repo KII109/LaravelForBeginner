@@ -14,3 +14,5 @@ Route::get('/monkeys/create', [MonkeyController::class, 'create'])->name('monkey
 Route::get('/monkeys/{id}', [MonkeyController::class, 'show'])->name('monkeys.show');
 
 Route::post('/monkeys', [MonkeyController::class, 'store'])->name('monkeys.store');
+
+Route::delete('/monkeys/{id}', [MonkeyController::class, 'destroy'])->name('monkeys.destroy');

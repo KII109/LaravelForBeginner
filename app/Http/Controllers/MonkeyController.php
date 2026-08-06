@@ -46,7 +46,10 @@ class MonkeyController extends Controller
 
     public function destroy($id) {
         // --> /ninjas/{id} (DELETE)
-        // handle delete request to delete a ninja record from table
+
+        $monkey = Monkey::findOrFail($id);
+        $monkey->delete();
+        return redirect()->route('monkeys.index');
     }
 
     // edit() and update() for edit view and update requests

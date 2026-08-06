@@ -15,4 +15,10 @@
         <p><strong>About the Dojo:</strong></p>
         <p>{{ $monkey->dojo->description }}</p>
     </div>
+
+    <form action="{{route('monkeys.destroy', $monkey->id)}}" method="POST">
+        @csrf
+        @method('DELETE')
+        <button type="submit" class="btn my-4">Delete Monkey</button>
+    </form>
 </x-layout>
