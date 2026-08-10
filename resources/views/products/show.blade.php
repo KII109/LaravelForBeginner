@@ -1,32 +1,58 @@
 @extends('layouts.app')
 
-@section('title', 'Chi tiết sản phẩm')
+@section('title', 'Product Details')
 
 @section('content')
-    <h2>Chi tiết sản phẩm</h2>
+    <h2>Product Details</h2>
 
-    <p><strong>Tên sản phẩm:</strong>{{ $product->name }}</p>
-    <p><strong>Danh mục</strong>{{ $product->category->name }}</p>
-    <p><strong>Giá</strong>{{ number_format($product->price, 0, ',', '.') }}đ</p>
     <p>
-        <strong>Tồn kho</strong>
+        <strong>Product: </strong>
+
+        @if(empty($product->name))
+            Chưa có tên sản phẩm
+        @else
+            {{ $product->name }}
+        @endif
+    </p>
+    <p>
+        <strong>Category: </strong>
+
+        @if(empty($product->category))
+            There are no categories yet
+        @else
+            {{ $product->category->name }}
+        @endif
+    </p>
+    <p>
+        <strong>Price: </strong>
+
+        @if(empty($product->price))
+            No prices yet.
+        @else
+            {{ number_format($product->price, 0, ',', '.') }}đ
+        @endif
+    </p>
+    <p>
+        <strong>Stock: </strong>
 
         @if($product->stock == 0)
-            <span style="color: red">Hết hàng</span>
+            <span style="color: red">Out of stock</span>
+        @elseif($product->stock < 0)
+            <span style="color: red">Need to imports goods</span>
         @else
             {{ $product->stock }}
         @endif
     </p>
     <p>
-        <strong>Mô tả</strong>
+        <strong>Description: </strong>
 
-        @if($product->description)
-            {{ $product->description }}
+        @if(empty($product->description))
+            No description available
         @else
-            Chưa có mô tả
+            {{ $product->description }}
         @endif
     </p>
-    <p><strong>Ngày tạo</strong>{{ $product->created_at->format('d/m/Y H:i:s') }}</p>
+    <p><strong>Created At: </strong>{{ $product->created_at->format('d/m/Y H:i:s') }}</p>
 
-    <a href="{{ route('products.index') }}">Quay lại danh sách</a>
+    <a href="{{ route('products.index') }}">Return to list</a>
 @endsection

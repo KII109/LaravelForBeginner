@@ -12,7 +12,7 @@
 <body>
 
     <header>
-        <h1>Website bán hàng</h1>
+        <h1>E-commerce website</h1>
     </header>
 
     <main>

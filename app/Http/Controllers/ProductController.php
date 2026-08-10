@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Category;
 use App\Models\Product;
+use Exception;
 use Illuminate\Http\Request;
 
 class ProductController extends Controller
@@ -26,8 +27,19 @@ class ProductController extends Controller
     }
 
     public function show($id){
-        $products = Product::with('category')->findOrFail($id);
 
-        return view('products.show', compact('products'));
+        try {
+            $product = Product::with('category')->find($id);
+
+            if(!$product){
+                throw new Exception('Không tìm thấy sản phẩm');
+            }
+
+            return view('products.show', compact('product'));
+
+        } catch (Exception $e) {
+            // dd($e->getMessage());
+            abort(404);
+        }
     }
 }
